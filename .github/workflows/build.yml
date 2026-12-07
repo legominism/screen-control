@@ -1,0 +1,37 @@
+name: build
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Rust
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: x86_64-pc-windows-msvc
+
+      - name: Build
+        run: cargo build --release -p screen-control-win32
+
+      - name: Embed manifest
+        shell: pwsh
+        run: |
+          $mt = Get-ChildItem "${env:ProgramFiles(x86)}\Windows Kits\10\bin" -Recurse -Filter mt.exe |
+                Where-Object { $_.FullName -match '\\x64\\mt\.exe$' } |
+                Sort-Object FullName -Descending | Select-Object -First 1
+          New-Item -ItemType Directory -Force dist | Out-Null
+          Copy-Item target\release\screen-control-win32.exe dist\ScreenControl.exe
+          & $mt.FullName -nologo -manifest crates\win32-app\app.manifest "-outputresource:dist\ScreenControl.exe;1"
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ScreenControl
+          path: dist/ScreenControl.exe
