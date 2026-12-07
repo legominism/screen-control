@@ -101,6 +101,12 @@ cargo run -p screen-control-win32
 5. 点某块屏右侧开关即可息屏 / 开启；点屏名字可改昵称
 6. 点界面外任意位置收起
 
+
+## 安装版 / 绿色版
+
+- **绿色版**：直接运行 `ScreenControl.exe`（单文件，无需安装）
+- **安装版**：解压后右键 `install.bat` 以管理员身份运行；会安装到 `%LOCALAPPDATA%\Programs\ScreenControl`、创建开始菜单快捷方式，并注册「最高权限 + 登录触发」的开机自启计划任务；卸载运行 `uninstall.ps1`
+- 打包脚本见 `packaging/`，发布包由 `scripts/build.ps1` 构建后压缩生成
 ## 配置文件
 
 存放在 `%APPDATA%\ScreenControl\`：
@@ -165,5 +171,6 @@ screen-control/
 - Requires administrator privileges (Windows restriction on display topology changes)
 
 Build with `cargo build --release` then embed `crates/win32-app/app.manifest` using `mt.exe` (see above). MIT licensed.
+
 
 
