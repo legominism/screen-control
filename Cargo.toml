@@ -1,0 +1,17 @@
+[workspace]
+resolver = "2"
+members = ["crates/display-core", "crates/win32-app"]
+
+[workspace.package]
+edition = "2021"
+license = "MIT"
+
+[workspace.dependencies]
+anyhow = "1"
+windows = "0.58"
+
+[profile.release]
+opt-level = 2
+lto = true
+codegen-units = 1
+strip = true

@@ -1,0 +1,27 @@
+# Rust / Cargo
+/target/
+**/*.rs.bk
+
+# 本地工具链（便携安装，不入库）
+/.rust/
+/.tmp/
+/.dev-archive/
+
+# 产物
+/dist/
+*.exe
+*.pdb
+
+# 日志与调试
+*.log
+*.txt
+!docs/**/*.txt
+
+# 编辑器
+.vscode/
+.idea/
+*.swp
+
+# 系统
+Thumbs.db
+desktop.ini
